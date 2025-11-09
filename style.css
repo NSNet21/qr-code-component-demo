@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- body styling ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ---------- qr code component container styling ---------- */
+.qr-component-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background-color: #a8c7e0;
+}
+
+/* ---------- qr code component styling ---------- */
+.qr-component {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: min-content;
+  background-color: white;
+  padding: 20px 20px;
+  gap: 10px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 50px 10px hsla(0, 0%, 50%, 0.1);
+  cursor: default;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+/* ---------- image styling section ---------- */
+.qr-component img {
+  width: 300px;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 1/1;
+  border-radius: 16px;
+  transition: all 0.5s ease;
+  z-index: 4;
+  margin-top: 10px;
+}
+
+/* ===== qr code on hover state ===== */
+.qr-component:hover {
+  transform: scale(1.02) translateY(-5px);
+  transform: scale(1.02) translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05),
+    0 3px 30px rgba(77, 199, 255, 0.292);
+}
+
+/* ===== image on qr code hover state ===== */
+.qr-component:hover img {
+  box-shadow: 0 75px 300px 10px hsla(0, 0%, 50%, 0.3),
+    0 -25px 300px 10px hsla(0, 0%, 90%, 0.3);
+}
+
+/* ---------- text-container styling ---------- */
+.text-container {
+  z-index: 99;
+  border-radius: 15px;
+  position: relative;
+  background-color: hsl(0, 0%, 100%);
+  width: 300px;
+  transition: all 0.5s ease;
+}
+
+/* ---------- qr code description header styling ---------- */
+.qr-header {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0;
+  padding: 15px 0 0;
+  margin-top: 10px;
+}
+
+/* ---------- qr code description styling section ---------- */
+.description {
+  text-align: center;
+  font-weight: 500;
+  font-size: 1rem;
+  margin: 0;
+  padding: 10px 0;
+}
+
+/* ---------- adding some responsive on the image & text-container ---------- */
+.qr-component img,
+.text-container {
+  width: clamp(250px, 40vw, 300px);
+}
