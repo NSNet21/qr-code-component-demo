@@ -45,7 +45,7 @@ This small project focuses on practicing layout, centering elements, and creatin
 
 ## ✍️ Author
 
-**Nate**
+**[Nate](https://github.com//NSNet21)**
 Front-end Developer — HTML / CSS / JavaScript
 
 > “Small steps build strong skills.”
