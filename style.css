@@ -1,7 +1,34 @@
-* {
+/* ---------- Global Setup & CSS Variables (The "Single Source of Truth") ---------- */
+:root {
+  /* colors */
+  --clr-bg-body: hsl(212, 45%, 89%); /* #a8c7e0 in HSL */
+  --clr-bg-card: hsl(0, 0%, 100%); /* white */
+  --clr-text-header: hsl(218, 44%, 22%);
+  --clr-text-body: hsl(220, 15%, 55%);
+  --clr-shadow-light: hsla(0, 0%, 50%, 0.1);
+  --clr-shadow-hover: rgba(0, 0, 0, 0.05);
+  --clr-shadow-hover-glow: rgba(77, 199, 255, 0.292);
+
+  /* fonts */
+  --ff-primary: "Poppins", sans-serif;
+  --fw-normal: 500;
+  --fw-bold: 700;
+
+  /* sizing & spacing (base 1rem = 10px) */
+
+  --spacing-sm: 1rem; /* 10px */
+  --spacing-md: 1.5rem; /* 15px */
+  --spacing-lg: 2rem; /* 20px */
+
+  --card-width: 30rem; /* 300px */
+  --radius-md: 1.6rem; /* 16px */
+  --radius-lg: 2rem; /* 20px */
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  text-decoration: none;
-  list-style-type: none;
   font-family: "Poppins", sans-serif;
 }
 
@@ -30,52 +57,46 @@ body {
   justify-content: center;
   flex-direction: column;
   width: min-content;
-  background-color: white;
+  background-color: var(--clr-bg-card);
   padding: 20px 20px;
   gap: 10px;
-  border-radius: 15px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 5px 50px 10px hsla(0, 0%, 50%, 0.1);
+  box-shadow: 0 5px 50px 10px var(--clr-shadow-light);
   cursor: default;
   position: relative;
-  transition: all 0.5s ease;
+
+  /* ---------- performance & accessibility (motion) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    transition: all 0.3s ease;
+  }
 }
 
 /* ---------- image styling section ---------- */
 .qr-component img {
-  width: 300px;
   height: auto;
   object-fit: cover;
   object-position: center;
   aspect-ratio: 1/1;
   border-radius: 16px;
-  transition: all 0.5s ease;
   z-index: 4;
-  margin-top: 10px;
-}
 
-/* ===== qr code on hover state ===== */
-.qr-component:hover {
-  transform: scale(1.02) translateY(-5px);
-  transform: scale(1.02) translateY(-5px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05),
-    0 3px 30px rgba(77, 199, 255, 0.292);
-}
-
-/* ===== image on qr code hover state ===== */
-.qr-component:hover img {
-  box-shadow: 0 75px 300px 10px hsla(0, 0%, 50%, 0.3),
-    0 -25px 300px 10px hsla(0, 0%, 90%, 0.3);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: all 0.3s ease;
+  }
 }
 
 /* ---------- text-container styling ---------- */
 .text-container {
   z-index: 99;
-  border-radius: 15px;
+  border-radius: var(--radius-md);
   position: relative;
-  background-color: hsl(0, 0%, 100%);
-  width: 300px;
+  background-color: var(--clr-bg-card);
   transition: all 0.5s ease;
+  
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 /* ---------- qr code description header styling ---------- */
@@ -101,4 +122,18 @@ body {
 .qr-component img,
 .text-container {
   width: clamp(250px, 40vw, 300px);
+}
+
+/* ===== hover state on qr code component ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .qr-component:hover {
+    transform: scale(1.02) translateY(-0.5rem); /* px to rem */
+    box-shadow: 0 1.5rem 4rem var(--clr-shadow-hover),
+      /* px to rem */ 0 0.3rem 3rem var(--clr-shadow-hover-glow); /* px to rem */
+  }
+
+  .qr-component:hover img {
+    box-shadow: 0 7.5rem 30rem 1rem hsla(0, 0%, 50%, 0.3),
+      /* px to rem */ 0 -2.5rem 30rem 1rem hsla(0, 0%, 90%, 0.3); /* px to rem */
+  }
 }
