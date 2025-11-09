@@ -93,7 +93,7 @@ body {
   position: relative;
   background-color: var(--clr-bg-card);
   transition: all 0.5s ease;
-  
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
